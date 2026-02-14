@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cjilgye7dsswb"]
+
+[ext_resource type="Script" uid="uid://cm020istrxdqa" path="res://Scenes/Menus/Scripts/login_page.gd" id="1_xlo4h"]
+[ext_resource type="Script" uid="uid://cqlyv4srkxd8h" path="res://Scenes/Menus/Scripts/login_get_req.gd" id="2_bvvwm"]
+[ext_resource type="Script" uid="uid://eluukgwl5dh0" path="res://Scenes/Menus/Scripts/login_post_req.gd" id="3_6hqeh"]
+
+[node name="Login" type="Control" unique_id=1274990287]
+top_level = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xlo4h")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=575602825]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.99500006
+anchor_bottom = 0.994
+offset_right = 3.7548828
+offset_bottom = -0.10601807
+color = Color(0.15142322, 0.1771158, 0.3638067, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=967744075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 453.0
+offset_top = 222.0
+offset_right = -415.0
+offset_bottom = -244.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="usernameLB" type="Label" parent="VBoxContainer" unique_id=1376257972]
+layout_mode = 2
+text = "Username"
+horizontal_alignment = 1
+
+[node name="UserName" type="LineEdit" parent="VBoxContainer" unique_id=1580776234]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="passwordLB2" type="Label" parent="VBoxContainer" unique_id=1392327488]
+layout_mode = 2
+text = "Password"
+horizontal_alignment = 1
+
+[node name="Password" type="LineEdit" parent="VBoxContainer" unique_id=1799883566]
+unique_name_in_owner = true
+layout_mode = 2
+secret = true
+
+[node name="LoginBut" type="Button" parent="VBoxContainer" unique_id=109672132]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Submit"
+
+[node name="RegisterBut" type="Button" parent="VBoxContainer" unique_id=1408524112]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Register"
+
+[node name="Error" type="Label" parent="VBoxContainer" unique_id=1101787964]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HTTP_REQUEST" type="Node" parent="." unique_id=191719421]
+unique_name_in_owner = true
+
+[node name="GET_REQ" type="Node" parent="HTTP_REQUEST" unique_id=498913986]
+script = ExtResource("2_bvvwm")
+
+[node name="POST_REQ" type="Node" parent="HTTP_REQUEST" unique_id=173280523]
+script = ExtResource("3_6hqeh")

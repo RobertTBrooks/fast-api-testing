@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://ctdfrcrst8pdt"]
+
+[ext_resource type="Script" uid="uid://cji7xkcrli7uq" path="res://Scenes/Menus/Scripts/main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cxf40788712ty" path="res://Scenes/Menus/Scripts/puppet_master.gd" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dr8q1hlmnlc3t" path="res://Scenes/Menus/Chat_Manager.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cjilgye7dsswb" path="res://Scenes/Menus/login.tscn" id="4_1bvp3"]
+
+[sub_resource type="Gradient" id="Gradient_h2yge"]
+offsets = PackedFloat32Array(0, 0.7375)
+colors = PackedColorArray(0.016456842, 0.018794902, 0.2080844, 1, 0.3056223, 0.0011677482, 0.5809146, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1bvp3"]
+gradient = SubResource("Gradient_h2yge")
+fill_from = Vector2(0.55803573, 0.32589287)
+fill_to = Vector2(0.5470086, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(63.888905, 66.1333)
+
+[node name="Main" type="Control" unique_id=71833261]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="Puppet_Master" type="Node" parent="." unique_id=313995099]
+unique_name_in_owner = true
+script = ExtResource("2_1bvp3")
+
+[node name="Login" parent="." unique_id=1274990287 instance=ExtResource("4_1bvp3")]
+visible = false
+layout_mode = 1
+
+[node name="Chat_Manager" parent="." unique_id=929784224 instance=ExtResource("2_h2yge")]
+visible = false
+layout_mode = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=619489398]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=748621849]
+position = Vector2(575.99994, 615)
+scale = Vector2(17.999998, 0.93749976)
+texture = SubResource("GradientTexture2D_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=733156254]
+position = Vector2(575.99994, 615)
+scale = Vector2(17.999996, 0.93749976)
+shape = SubResource("RectangleShape2D_h2yge")
